@@ -1,39 +1,33 @@
 <x-guest-layout>
-    <form method="POST" action="{{ route('password.store') }}">
-        @csrf
+    <div class="text-center mb-6">
+        <flux:heading size="lg">Reset Password</flux:heading>
+        <flux:text size="sm" class="mt-1 !text-[var(--muted-foreground)]">Masukkan password baru Anda</flux:text>
+    </div>
 
-        <!-- Password Reset Token -->
+    <form method="POST" action="{{ route('password.store') }}" class="space-y-4">
+        @csrf
         <input type="hidden" name="token" value="{{ $request->route('token') }}">
 
-        <!-- Email Address -->
-        <div>
-            <x-input-label for="email" :value="__('Email')" />
-            <x-text-input id="email" class="block mt-1 w-full" type="email" name="email" :value="old('email', $request->email)" required autofocus autocomplete="username" />
-            <x-input-error :messages="$errors->get('email')" class="mt-2" />
-        </div>
+        <flux:field>
+            <flux:label>Email</flux:label>
+            <flux:input id="email" type="email" name="email" :value="old('email', $request->email)" required autofocus autocomplete="username" icon="envelope" />
+            @error('email') <flux:error>{{ $message }}</flux:error> @enderror
+        </flux:field>
 
-        <!-- Password -->
-        <div class="mt-4">
-            <x-input-label for="password" :value="__('Password')" />
-            <x-text-input id="password" class="block mt-1 w-full" type="password" name="password" required autocomplete="new-password" />
-            <x-input-error :messages="$errors->get('password')" class="mt-2" />
-        </div>
+        <flux:field>
+            <flux:label>Password Baru</flux:label>
+            <flux:input id="password" type="password" name="password" required autocomplete="new-password" placeholder="Min 8 karakter" icon="lock-closed" />
+            @error('password') <flux:error>{{ $message }}</flux:error> @enderror
+        </flux:field>
 
-        <!-- Confirm Password -->
-        <div class="mt-4">
-            <x-input-label for="password_confirmation" :value="__('Confirm Password')" />
+        <flux:field>
+            <flux:label>Konfirmasi Password</flux:label>
+            <flux:input id="password_confirmation" type="password" name="password_confirmation" required autocomplete="new-password" placeholder="Ulangi password" icon="shield-check" />
+            @error('password_confirmation') <flux:error>{{ $message }}</flux:error> @enderror
+        </flux:field>
 
-            <x-text-input id="password_confirmation" class="block mt-1 w-full"
-                                type="password"
-                                name="password_confirmation" required autocomplete="new-password" />
-
-            <x-input-error :messages="$errors->get('password_confirmation')" class="mt-2" />
-        </div>
-
-        <div class="flex items-center justify-end mt-4">
-            <x-primary-button>
-                {{ __('Reset Password') }}
-            </x-primary-button>
-        </div>
+        <flux:button type="submit" variant="primary" class="w-full">
+            Reset Password
+        </flux:button>
     </form>
 </x-guest-layout>

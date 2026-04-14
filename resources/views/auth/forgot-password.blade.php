@@ -1,25 +1,42 @@
 <x-guest-layout>
-    <div class="mb-4 text-sm text-gray-600">
-        {{ __('Forgot your password? No problem. Just let us know your email address and we will email you a password reset link that will allow you to choose a new one.') }}
+    <div class="text-center mb-6">
+        <flux:heading size="lg">Lupa Password</flux:heading>
+        <flux:text size="sm" class="mt-1 !text-[var(--muted-foreground)]">
+            Masukkan email Anda dan kami akan mengirimkan link reset password.
+        </flux:text>
     </div>
 
-    <!-- Session Status -->
     <x-auth-session-status class="mb-4" :status="session('status')" />
 
-    <form method="POST" action="{{ route('password.email') }}">
+    <form method="POST" action="{{ route('password.email') }}" class="space-y-4">
         @csrf
 
-        <!-- Email Address -->
-        <div>
-            <x-input-label for="email" :value="__('Email')" />
-            <x-text-input id="email" class="block mt-1 w-full" type="email" name="email" :value="old('email')" required autofocus />
-            <x-input-error :messages="$errors->get('email')" class="mt-2" />
-        </div>
+        <flux:field>
+            <flux:label>Email</flux:label>
+            <flux:input
+                id="email"
+                type="email"
+                name="email"
+                :value="old('email')"
+                required
+                autofocus
+                placeholder="nama@email.com"
+                icon="envelope"
+            />
+            @error('email')
+                <flux:error>{{ $message }}</flux:error>
+            @enderror
+        </flux:field>
 
-        <div class="flex items-center justify-end mt-4">
-            <x-primary-button>
-                {{ __('Email Password Reset Link') }}
-            </x-primary-button>
-        </div>
+        <flux:button type="submit" variant="primary" class="w-full">
+            Kirim Link Reset
+        </flux:button>
     </form>
+
+    <flux:separator class="my-5" />
+
+    <p class="text-center text-sm text-[var(--muted-foreground)]">
+        Ingat password?
+        <a href="{{ route('login') }}" class="font-semibold text-[var(--primary)] hover:underline">Kembali ke login</a>
+    </p>
 </x-guest-layout>

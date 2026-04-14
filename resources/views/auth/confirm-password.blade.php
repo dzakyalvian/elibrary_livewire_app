@@ -1,27 +1,22 @@
 <x-guest-layout>
-    <div class="mb-4 text-sm text-gray-600">
-        {{ __('This is a secure area of the application. Please confirm your password before continuing.') }}
+    <div class="text-center mb-6">
+        <flux:heading size="lg">Konfirmasi Password</flux:heading>
+        <flux:text size="sm" class="mt-1 !text-[var(--muted-foreground)]">
+            Ini adalah area yang aman. Konfirmasi password Anda sebelum melanjutkan.
+        </flux:text>
     </div>
 
-    <form method="POST" action="{{ route('password.confirm') }}">
+    <form method="POST" action="{{ route('password.confirm') }}" class="space-y-4">
         @csrf
 
-        <!-- Password -->
-        <div>
-            <x-input-label for="password" :value="__('Password')" />
+        <flux:field>
+            <flux:label>Password</flux:label>
+            <flux:input id="password" type="password" name="password" required autocomplete="current-password" placeholder="Password Anda" icon="lock-closed" />
+            @error('password') <flux:error>{{ $message }}</flux:error> @enderror
+        </flux:field>
 
-            <x-text-input id="password" class="block mt-1 w-full"
-                            type="password"
-                            name="password"
-                            required autocomplete="current-password" />
-
-            <x-input-error :messages="$errors->get('password')" class="mt-2" />
-        </div>
-
-        <div class="flex justify-end mt-4">
-            <x-primary-button>
-                {{ __('Confirm') }}
-            </x-primary-button>
-        </div>
+        <flux:button type="submit" variant="primary" class="w-full">
+            Konfirmasi
+        </flux:button>
     </form>
 </x-guest-layout>

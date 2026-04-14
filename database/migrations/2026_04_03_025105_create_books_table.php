@@ -15,7 +15,7 @@ return new class extends Migration
             $table->string('penerbit')->nullable();
             $table->year('tahun_terbit')->nullable();
             $table->string('isbn')->nullable()->unique();
-            $table->integer('stok')->default(1);
+            $table->integer('stok')->default(0);
             $table->string('kategori')->nullable();
             $table->text('deskripsi')->nullable();
             $table->timestamps();

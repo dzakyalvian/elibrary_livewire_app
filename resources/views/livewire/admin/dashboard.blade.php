@@ -1,88 +1,84 @@
 <div>
     {{-- Header Dashboard --}}
-    <div class="mb-6 sm:mb-8">
-        <h2 class="text-xl sm:text-2xl font-bold text-gray-800">Dashboard Admin</h2>
-        <p class="text-gray-600 mt-1 text-sm sm:text-base">Selamat datang, {{ auth()->user()->name }}!</p>
+    <div class="mb-8">
+        <flux:heading size="xl">Dashboard Admin</flux:heading>
+        <flux:text class="mt-1 !text-[var(--muted-foreground)]">Selamat datang, {{ auth()->user()->name }}!</flux:text>
     </div>
-    
-    {{-- Statistik Cards - Responsive Grid --}}
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
+
+    {{-- Statistik Cards --}}
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 mb-8">
         {{-- Total Buku --}}
-        <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition-shadow">
-            <div class="p-4 sm:p-6">
-                <div class="flex items-center">
-                    <div class="w-12 h-12 sm:w-14 sm:h-14 bg-blue-100 rounded-lg flex items-center justify-center flex-shrink-0">
-                        <svg class="w-6 h-6 sm:w-8 sm:h-8 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
-                        </svg>
-                    </div>
-                    <div class="ml-3 sm:ml-4 min-w-0">
-                        <p class="text-xs sm:text-sm font-medium text-gray-500">Total Buku</p>
-                        <p class="text-2xl sm:text-3xl font-bold text-gray-800">{{ number_format($totalBuku) }}</p>
-                    </div>
+        <div class="bg-[var(--card)] text-[var(--card-foreground)] rounded-xl border border-[var(--border)] p-5 hover:shadow-md transition-shadow">
+            <div class="flex items-center gap-4">
+                <div class="w-12 h-12 rounded-xl bg-[var(--info)]/10 flex items-center justify-center flex-shrink-0">
+                    <svg class="w-6 h-6 text-[var(--info)]" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" />
+                    </svg>
+                </div>
+                <div class="min-w-0">
+                    <p class="text-sm text-[var(--muted-foreground)]">Total Buku</p>
+                    <p class="text-2xl font-bold">{{ number_format($totalBuku) }}</p>
                 </div>
             </div>
-            <div class="bg-blue-50 px-4 sm:px-6 py-2 sm:py-3">
-                <a href="{{ route('books') }}" class="text-xs sm:text-sm text-blue-600 hover:text-blue-800 font-medium">
-                    Lihat semua buku →
+            <div class="mt-4 pt-3 border-t border-[var(--border)]">
+                <a href="{{ route('books') }}" class="text-sm font-medium text-[var(--primary)] hover:underline inline-flex items-center gap-1">
+                    Lihat semua buku
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
                 </a>
             </div>
         </div>
-        
+
         {{-- Total User --}}
-        <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition-shadow">
-            <div class="p-4 sm:p-6">
-                <div class="flex items-center">
-                    <div class="w-12 h-12 sm:w-14 sm:h-14 bg-green-100 rounded-lg flex items-center justify-center flex-shrink-0">
-                        <svg class="w-6 h-6 sm:w-8 sm:h-8 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
-                        </svg>
-                    </div>
-                    <div class="ml-3 sm:ml-4 min-w-0">
-                        <p class="text-xs sm:text-sm font-medium text-gray-500">Total User</p>
-                        <p class="text-2xl sm:text-3xl font-bold text-gray-800">{{ number_format($totalUser) }}</p>
-                    </div>
+        <div class="bg-[var(--card)] text-[var(--card-foreground)] rounded-xl border border-[var(--border)] p-5 hover:shadow-md transition-shadow">
+            <div class="flex items-center gap-4">
+                <div class="w-12 h-12 rounded-xl bg-[var(--success)]/10 flex items-center justify-center flex-shrink-0">
+                    <svg class="w-6 h-6 text-[var(--success)]" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 19.128a9.38 9.38 0 002.625.372 9.337 9.337 0 004.121-.952 4.125 4.125 0 00-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 018.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0111.964-3.07M12 6.375a3.375 3.375 0 11-6.75 0 3.375 3.375 0 016.75 0zm8.25 2.25a2.625 2.625 0 11-5.25 0 2.625 2.625 0 015.25 0z" />
+                    </svg>
+                </div>
+                <div class="min-w-0">
+                    <p class="text-sm text-[var(--muted-foreground)]">Total User</p>
+                    <p class="text-2xl font-bold">{{ number_format($totalUser) }}</p>
                 </div>
             </div>
-            <div class="bg-green-50 px-4 sm:px-6 py-2 sm:py-3">
-                <a href="{{ route('users') }}" class="text-xs sm:text-sm text-green-600 hover:text-green-800 font-medium">
-                    Kelola user →
+            <div class="mt-4 pt-3 border-t border-[var(--border)]">
+                <a href="{{ route('users') }}" class="text-sm font-medium text-[var(--primary)] hover:underline inline-flex items-center gap-1">
+                    Kelola user
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
                 </a>
             </div>
         </div>
-        
+
         {{-- Peminjaman Aktif --}}
-        <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition-shadow sm:col-span-2 lg:col-span-1">
-            <div class="p-4 sm:p-6">
-                <div class="flex items-center">
-                    <div class="w-12 h-12 sm:w-14 sm:h-14 bg-orange-100 rounded-lg flex items-center justify-center flex-shrink-0">
-                        <svg class="w-6 h-6 sm:w-8 sm:h-8 text-orange-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4" />
-                        </svg>
-                    </div>
-                    <div class="ml-3 sm:ml-4 min-w-0">
-                        <p class="text-xs sm:text-sm font-medium text-gray-500">Peminjaman Aktif</p>
-                        <p class="text-2xl sm:text-3xl font-bold text-gray-800">{{ number_format($totalPeminjamanAktif) }}</p>
-                    </div>
+        <div class="bg-[var(--card)] text-[var(--card-foreground)] rounded-xl border border-[var(--border)] p-5 hover:shadow-md transition-shadow sm:col-span-2 lg:col-span-1">
+            <div class="flex items-center gap-4">
+                <div class="w-12 h-12 rounded-xl bg-[var(--warning)]/10 flex items-center justify-center flex-shrink-0">
+                    <svg class="w-6 h-6 text-[var(--warning)]" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M7.5 21L3 16.5m0 0L7.5 12M3 16.5h13.5m0-13.5L21 7.5m0 0L16.5 12M21 7.5H7.5" />
+                    </svg>
+                </div>
+                <div class="min-w-0">
+                    <p class="text-sm text-[var(--muted-foreground)]">Peminjaman Aktif</p>
+                    <p class="text-2xl font-bold">{{ number_format($totalPeminjamanAktif) }}</p>
                 </div>
             </div>
-            <div class="bg-orange-50 px-4 sm:px-6 py-2 sm:py-3">
-                <a href="{{ route('loans') }}" class="text-xs sm:text-sm text-orange-600 hover:text-orange-800 font-medium">
-                    Lihat peminjaman →
+            <div class="mt-4 pt-3 border-t border-[var(--border)]">
+                <a href="{{ route('loans') }}" class="text-sm font-medium text-[var(--primary)] hover:underline inline-flex items-center gap-1">
+                    Lihat peminjaman
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
                 </a>
             </div>
         </div>
     </div>
-    
-    {{-- Info Section --}}
-    <div class="mt-6 sm:mt-8 bg-white rounded-xl shadow-md p-4 sm:p-6">
-        <h3 class="text-base sm:text-lg font-semibold text-gray-800 mb-4">Aktivitas Terbaru</h3>
-        <div class="text-gray-500 text-center py-6 sm:py-8">
-            <svg class="w-10 h-10 sm:w-12 sm:h-12 mx-auto text-gray-300 mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
-                    d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+
+    {{-- Aktivitas Terbaru --}}
+    <div class="bg-[var(--card)] text-[var(--card-foreground)] rounded-xl border border-[var(--border)] p-6">
+        <flux:heading size="lg" class="mb-4">Aktivitas Terbaru</flux:heading>
+        <div class="text-center py-8">
+            <svg class="w-12 h-12 mx-auto text-[var(--muted-foreground)]/30 mb-3" fill="none" stroke="currentColor" stroke-width="1" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
             </svg>
-            <p class="text-sm sm:text-base">Aktivitas terbaru akan ditampilkan di sini.</p>
+            <flux:text class="!text-[var(--muted-foreground)]">Aktivitas terbaru akan ditampilkan di sini.</flux:text>
         </div>
     </div>
 </div>

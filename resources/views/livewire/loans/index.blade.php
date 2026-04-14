@@ -1,171 +1,177 @@
 <div>
     {{-- Header --}}
-    <div class="mb-6 sm:mb-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+    <div class="mb-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-            <h2 class="text-xl sm:text-2xl font-bold text-gray-800">Peminjaman Buku</h2>
-            <p class="text-gray-600 mt-1 text-sm">Kelola peminjaman buku perpustakaan</p>
+            <flux:heading size="xl">Peminjaman Buku</flux:heading>
+            <flux:text class="mt-1 !text-[var(--muted-foreground)]">Kelola peminjaman buku perpustakaan</flux:text>
         </div>
-        <button wire:click="openModal" 
-            class="inline-flex items-center justify-center px-4 py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition-colors text-sm">
-            <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
-            </svg>
+        <flux:button wire:click="openModal" variant="primary" icon="plus">
             Peminjaman Baru
-        </button>
+        </flux:button>
     </div>
 
     {{-- Flash Messages --}}
     @if (session()->has('message'))
-        <div class="mb-4 p-4 bg-green-100 border border-green-400 text-green-700 rounded-lg text-sm">{{ session('message') }}</div>
+        <div class="mb-4 flex items-center gap-3 p-4 bg-[var(--success)]/10 border border-[var(--success)]/20 rounded-xl">
+            <svg class="w-5 h-5 text-[var(--success)] flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+            </svg>
+            <span class="text-sm font-medium text-[var(--success)]">{{ session('message') }}</span>
+        </div>
     @endif
     @if (session()->has('error'))
-        <div class="mb-4 p-4 bg-red-100 border border-red-400 text-red-700 rounded-lg text-sm">{{ session('error') }}</div>
+        <div class="mb-4 flex items-center gap-3 p-4 bg-[var(--destructive)]/10 border border-[var(--destructive)]/20 rounded-xl">
+            <svg class="w-5 h-5 text-[var(--destructive)] flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd" />
+            </svg>
+            <span class="text-sm font-medium text-[var(--destructive)]">{{ session('error') }}</span>
+        </div>
     @endif
 
     {{-- Search & Filter --}}
-    <div class="bg-white rounded-xl shadow-md p-4 mb-6">
+    <div class="bg-[var(--card)] rounded-xl border border-[var(--border)] p-4 mb-6">
         <div class="flex flex-col sm:flex-row gap-4">
             <div class="flex-1">
-                <input type="text" wire:model.live.debounce.300ms="search" 
+                <flux:input
+                    wire:model.live.debounce.300ms="search"
                     placeholder="Cari nama peminjam atau judul buku..."
-                    class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 text-sm">
+                    icon="magnifying-glass"
+                />
             </div>
             <div class="sm:w-48">
-                <select wire:model.live="status" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 text-sm">
-                    <option value="">Semua Status</option>
-                    <option value="dipinjam">Dipinjam</option>
-                    <option value="dikembalikan">Dikembalikan</option>
-                    <option value="terlambat">Terlambat</option>
-                </select>
+                <flux:select wire:model.live="status">
+                    <flux:select.option value="">Semua Status</flux:select.option>
+                    <flux:select.option value="dipinjam">Dipinjam</flux:select.option>
+                    <flux:select.option value="dikembalikan">Dikembalikan</flux:select.option>
+                    <flux:select.option value="terlambat">Terlambat</flux:select.option>
+                </flux:select>
             </div>
         </div>
     </div>
 
     {{-- Loans List --}}
-    <div class="bg-white rounded-xl shadow-md overflow-hidden">
-        {{-- Mobile: Card View --}}
-        <div class="block sm:hidden divide-y divide-gray-200">
+    <div class="bg-[var(--card)] rounded-xl border border-[var(--border)] overflow-hidden">
+        {{-- Mobile View --}}
+        <div class="block sm:hidden divide-y divide-[var(--border)]">
             @forelse($loans as $loan)
                 <div class="p-4">
                     <div class="flex justify-between items-start">
                         <div class="min-w-0 flex-1">
-                            <p class="font-medium text-gray-900">{{ $loan->book->judul ?? '-' }}</p>
-                            <p class="text-sm text-gray-500">Peminjam: {{ $loan->user->name ?? '-' }}</p>
-                            <p class="text-xs text-gray-400 mt-1">
-                                {{ $loan->tanggal_pinjam->format('d M Y') }} - {{ $loan->tanggal_kembali->format('d M Y') }}
+                            <p class="font-medium text-sm">{{ $loan->book->judul ?? '-' }}</p>
+                            <p class="text-xs text-[var(--muted-foreground)] mt-0.5">Peminjam: {{ $loan->user->name ?? '-' }}</p>
+                            <p class="text-xs text-[var(--muted-foreground)] mt-1">
+                                {{ $loan->tanggal_pinjam->format('d M Y') }} — {{ $loan->tanggal_kembali->format('d M Y') }}
                             </p>
                         </div>
-                        <span class="ml-2 px-2 py-1 text-xs font-semibold rounded-full flex-shrink-0
-                            @if($loan->status === 'dipinjam') bg-yellow-100 text-yellow-800
-                            @elseif($loan->status === 'dikembalikan') bg-green-100 text-green-800
-                            @else bg-red-100 text-red-800 @endif">
+                        <flux:badge
+                            :color="$loan->status === 'dipinjam' ? 'yellow' : ($loan->status === 'dikembalikan' ? 'green' : 'red')"
+                            size="sm"
+                            class="ml-2 flex-shrink-0"
+                        >
                             {{ ucfirst($loan->status) }}
-                        </span>
+                        </flux:badge>
                     </div>
                 </div>
             @empty
-                <div class="p-8 text-center text-gray-500">Belum ada data peminjaman.</div>
+                <div class="p-8 text-center">
+                    <flux:text class="!text-[var(--muted-foreground)]">Belum ada data peminjaman.</flux:text>
+                </div>
             @endforelse
         </div>
 
-        {{-- Desktop: Table View --}}
+        {{-- Desktop View --}}
         <div class="hidden sm:block overflow-x-auto">
             <table class="w-full">
-                <thead class="bg-gray-50">
-                    <tr>
-                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Peminjam</th>
-                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Buku</th>
-                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Tgl Pinjam</th>
-                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Batas Kembali</th>
-                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Status</th>
+                <thead>
+                    <tr class="bg-[var(--secondary)]/50 border-b border-[var(--border)]">
+                        <th class="px-6 py-3 text-left text-xs font-semibold text-[var(--muted-foreground)] uppercase tracking-wider">Peminjam</th>
+                        <th class="px-6 py-3 text-left text-xs font-semibold text-[var(--muted-foreground)] uppercase tracking-wider">Buku</th>
+                        <th class="px-6 py-3 text-left text-xs font-semibold text-[var(--muted-foreground)] uppercase tracking-wider">Tgl Pinjam</th>
+                        <th class="px-6 py-3 text-left text-xs font-semibold text-[var(--muted-foreground)] uppercase tracking-wider">Batas Kembali</th>
+                        <th class="px-6 py-3 text-left text-xs font-semibold text-[var(--muted-foreground)] uppercase tracking-wider">Status</th>
                     </tr>
                 </thead>
-                <tbody class="divide-y divide-gray-200">
+                <tbody class="divide-y divide-[var(--border)]">
                     @forelse($loans as $loan)
-                        <tr class="hover:bg-gray-50">
-                            <td class="px-6 py-4 text-sm text-gray-900">{{ $loan->user->name ?? '-' }}</td>
-                            <td class="px-6 py-4 text-sm text-gray-600">{{ $loan->book->judul ?? '-' }}</td>
-                            <td class="px-6 py-4 text-sm text-gray-600">{{ $loan->tanggal_pinjam->format('d M Y') }}</td>
-                            <td class="px-6 py-4 text-sm text-gray-600">{{ $loan->tanggal_kembali->format('d M Y') }}</td>
+                        <tr class="hover:bg-[var(--secondary)]/30 transition-colors">
+                            <td class="px-6 py-4 text-sm">{{ $loan->user->name ?? '-' }}</td>
+                            <td class="px-6 py-4 text-sm text-[var(--muted-foreground)]">{{ $loan->book->judul ?? '-' }}</td>
+                            <td class="px-6 py-4 text-sm text-[var(--muted-foreground)]">{{ $loan->tanggal_pinjam->format('d M Y') }}</td>
+                            <td class="px-6 py-4 text-sm text-[var(--muted-foreground)]">{{ $loan->tanggal_kembali->format('d M Y') }}</td>
                             <td class="px-6 py-4">
-                                <span class="px-2 py-1 text-xs font-semibold rounded-full
-                                    @if($loan->status === 'dipinjam') bg-yellow-100 text-yellow-800
-                                    @elseif($loan->status === 'dikembalikan') bg-green-100 text-green-800
-                                    @else bg-red-100 text-red-800 @endif">
+                                <flux:badge
+                                    :color="$loan->status === 'dipinjam' ? 'yellow' : ($loan->status === 'dikembalikan' ? 'green' : 'red')"
+                                    size="sm"
+                                >
                                     {{ ucfirst($loan->status) }}
-                                </span>
+                                </flux:badge>
                             </td>
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="5" class="px-6 py-8 text-center text-gray-500">Belum ada data peminjaman.</td>
+                            <td colspan="5" class="px-6 py-8 text-center">
+                                <flux:text class="!text-[var(--muted-foreground)]">Belum ada data peminjaman.</flux:text>
+                            </td>
                         </tr>
                     @endforelse
                 </tbody>
             </table>
         </div>
 
-        <div class="px-4 py-3 border-t border-gray-200">
+        <div class="px-4 py-3 border-t border-[var(--border)]">
             {{ $loans->links() }}
         </div>
     </div>
 
     {{-- Modal Form Peminjaman --}}
     @if($showModal)
-        <div class="fixed inset-0 z-50 overflow-y-auto" aria-modal="true">
-            <div class="flex items-center justify-center min-h-screen px-4">
-                <div class="fixed inset-0 bg-gray-500 bg-opacity-75" wire:click="closeModal"></div>
-                
-                <div class="relative bg-white rounded-xl shadow-xl max-w-md w-full p-6 z-10">
-                    <h3 class="text-lg font-semibold text-gray-900 mb-4">Peminjaman Baru</h3>
-                    
-                    <form wire:submit="save" class="space-y-4">
-                        <div>
-                            <label class="block text-sm font-medium text-gray-700 mb-1">Peminjam *</label>
-                            <select wire:model="userId" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 text-sm">
-                                <option value="">Pilih Peminjam</option>
-                                @foreach($users as $user)
-                                    <option value="{{ $user->id }}">{{ $user->name }} ({{ $user->email }})</option>
-                                @endforeach
-                            </select>
-                            @error('userId') <span class="text-red-500 text-xs">{{ $message }}</span> @enderror
-                        </div>
-                        
-                        <div>
-                            <label class="block text-sm font-medium text-gray-700 mb-1">Buku *</label>
-                            <select wire:model="bookId" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 text-sm">
-                                <option value="">Pilih Buku</option>
-                                @foreach($books as $book)
-                                    <option value="{{ $book->id }}">{{ $book->judul }} (Stok: {{ $book->stok }})</option>
-                                @endforeach
-                            </select>
-                            @error('bookId') <span class="text-red-500 text-xs">{{ $message }}</span> @enderror
-                        </div>
+    <flux:modal wire:model="showModal" class="max-w-md">
+        <form wire:submit="save" class="space-y-1">
+            <flux:heading size="lg">Peminjaman Baru</flux:heading>
+            <flux:text class="!text-[var(--muted-foreground)]">Isi detail peminjaman buku</flux:text>
 
-                        <div class="grid grid-cols-2 gap-4">
-                            <div>
-                                <label class="block text-sm font-medium text-gray-700 mb-1">Tanggal Pinjam *</label>
-                                <input type="date" wire:model="tanggalPinjam" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 text-sm">
-                                @error('tanggalPinjam') <span class="text-red-500 text-xs">{{ $message }}</span> @enderror
-                            </div>
-                            <div>
-                                <label class="block text-sm font-medium text-gray-700 mb-1">Batas Kembali *</label>
-                                <input type="date" wire:model="tanggalKembali" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 text-sm">
-                                @error('tanggalKembali') <span class="text-red-500 text-xs">{{ $message }}</span> @enderror
-                            </div>
-                        </div>
+            <div class="space-y-4 mt-4">
+                <flux:field>
+                    <flux:label>Peminjam <span class="text-[var(--destructive)]">*</span></flux:label>
+                    <flux:select wire:model="userId">
+                        <flux:select.option value="">Pilih Peminjam</flux:select.option>
+                        @foreach($users as $user)
+                            <flux:select.option value="{{ $user->id }}">{{ $user->name }} ({{ $user->email }})</flux:select.option>
+                        @endforeach
+                    </flux:select>
+                    @error('userId') <flux:error>{{ $message }}</flux:error> @enderror
+                </flux:field>
 
-                        <div class="flex justify-end gap-3 pt-4">
-                            <button type="button" wire:click="closeModal" class="px-4 py-2 text-gray-700 bg-gray-100 rounded-lg hover:bg-gray-200 text-sm">
-                                Batal
-                            </button>
-                            <button type="submit" class="px-4 py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 text-sm">
-                                Simpan Peminjaman
-                            </button>
-                        </div>
-                    </form>
+                <flux:field>
+                    <flux:label>Buku <span class="text-[var(--destructive)]">*</span></flux:label>
+                    <flux:select wire:model="bookId">
+                        <flux:select.option value="">Pilih Buku</flux:select.option>
+                        @foreach($books as $book)
+                            <flux:select.option value="{{ $book->id }}">{{ $book->judul }} (Stok: {{ $book->stok }})</flux:select.option>
+                        @endforeach
+                    </flux:select>
+                    @error('bookId') <flux:error>{{ $message }}</flux:error> @enderror
+                </flux:field>
+
+                <div class="grid grid-cols-2 gap-4">
+                    <flux:field>
+                        <flux:label>Tanggal Pinjam <span class="text-[var(--destructive)]">*</span></flux:label>
+                        <flux:input type="date" wire:model="tanggalPinjam" />
+                        @error('tanggalPinjam') <flux:error>{{ $message }}</flux:error> @enderror
+                    </flux:field>
+                    <flux:field>
+                        <flux:label>Batas Kembali <span class="text-[var(--destructive)]">*</span></flux:label>
+                        <flux:input type="date" wire:model="tanggalKembali" />
+                        @error('tanggalKembali') <flux:error>{{ $message }}</flux:error> @enderror
+                    </flux:field>
                 </div>
             </div>
-        </div>
+
+            <div class="flex justify-end gap-3 pt-4">
+                <flux:button type="button" wire:click="closeModal" variant="ghost">Batal</flux:button>
+                <flux:button type="submit" variant="primary">Simpan Peminjaman</flux:button>
+            </div>
+        </form>
+    </flux:modal>
     @endif
 </div>
