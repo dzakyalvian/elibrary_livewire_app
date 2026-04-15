@@ -7,12 +7,12 @@
 
     {{-- Flash Message --}}
     @if (session()->has('message'))
-        <div class="mb-4 flex items-center gap-3 p-4 bg-[var(--success)]/10 border border-[var(--success)]/20 rounded-xl">
-            <svg class="w-5 h-5 text-[var(--success)] flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
-                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
-            </svg>
-            <span class="text-sm font-medium text-[var(--success)]">{{ session('message') }}</span>
-        </div>
+    <div class="mb-4 flex items-center gap-3 p-4 bg-[var(--success)]/10 border border-[var(--success)]/20 rounded-xl">
+        <svg class="w-5 h-5 text-[var(--success)] flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+        </svg>
+        <span class="text-sm font-medium text-[var(--success)]">{{ session('message') }}</span>
+    </div>
     @endif
 
     {{-- Search --}}
@@ -20,45 +20,44 @@
         <flux:input
             wire:model.live.debounce.300ms="search"
             placeholder="Cari nama peminjam atau judul buku..."
-            icon="magnifying-glass"
-        />
+            icon="magnifying-glass" />
     </div>
 
     {{-- Loans to Return --}}
     <div class="bg-[var(--card)] rounded-xl border border-[var(--border)] overflow-hidden">
         <div class="px-5 py-3 bg-[var(--warning)]/10 border-b border-[var(--warning)]/20">
             <p class="text-sm font-medium text-[var(--warning)]">
-                📚 Daftar buku yang sedang dipinjam dan perlu dikembalikan
+                Daftar buku yang sedang dipinjam dan perlu dikembalikan
             </p>
         </div>
 
         {{-- Mobile View --}}
         <div class="block sm:hidden divide-y divide-[var(--border)]">
             @forelse($loans as $loan)
-                <div class="p-4">
-                    <div class="flex justify-between items-start">
-                        <div class="min-w-0 flex-1">
-                            <p class="font-medium text-sm">{{ $loan->book->judul ?? '-' }}</p>
-                            <p class="text-xs text-[var(--muted-foreground)]">Peminjam: {{ $loan->user->name ?? '-' }}</p>
-                            <p class="text-xs mt-1 {{ $loan->tanggal_kembali < now() ? 'text-[var(--destructive)] font-medium' : 'text-[var(--muted-foreground)]' }}">
-                                Batas: {{ $loan->tanggal_kembali->format('d M Y') }}
-                                @if($loan->tanggal_kembali < now())
-                                    <flux:badge color="red" size="sm" class="ml-1">TERLAMBAT</flux:badge>
+            <div class="p-4">
+                <div class="flex justify-between items-start">
+                    <div class="min-w-0 flex-1">
+                        <p class="font-medium text-sm">{{ $loan->book->judul ?? '-' }}</p>
+                        <p class="text-xs text-[var(--muted-foreground)]">Peminjam: {{ $loan->user->name ?? '-' }}</p>
+                        <p class="text-xs mt-1 {{ $loan->tanggal_kembali < now() ? 'text-[var(--destructive)] font-medium' : 'text-[var(--muted-foreground)]' }}">
+                            Batas: {{ $loan->tanggal_kembali->format('d M Y') }}
+                            @if($loan->tanggal_kembali < now())
+                                <flux:badge color="red" size="sm" class="ml-1">TERLAMBAT</flux:badge>
                                 @endif
-                            </p>
-                        </div>
-                        <flux:button wire:click="confirmReturn({{ $loan->id }})" size="xs" variant="primary" class="ml-2 flex-shrink-0">
-                            Kembalikan
-                        </flux:button>
+                        </p>
                     </div>
+                    <flux:button wire:click="confirmReturn({{ $loan->id }})" size="xs" variant="primary" class="ml-2 flex-shrink-0">
+                        Kembalikan
+                    </flux:button>
                 </div>
+            </div>
             @empty
-                <div class="p-8 text-center">
-                    <svg class="w-12 h-12 mx-auto text-[var(--muted-foreground)]/20 mb-3" fill="none" stroke="currentColor" stroke-width="1" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-                    </svg>
-                    <flux:text class="!text-[var(--muted-foreground)]">Tidak ada buku yang perlu dikembalikan.</flux:text>
-                </div>
+            <div class="p-8 text-center">
+                <svg class="w-12 h-12 mx-auto text-[var(--muted-foreground)]/20 mb-3" fill="none" stroke="currentColor" stroke-width="1" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                <flux:text class="!text-[var(--muted-foreground)]">Tidak ada buku yang perlu dikembalikan.</flux:text>
+            </div>
             @endforelse
         </div>
 
@@ -76,30 +75,30 @@
                 </thead>
                 <tbody class="divide-y divide-[var(--border)]">
                     @forelse($loans as $loan)
-                        <tr class="hover:bg-[var(--secondary)]/30 transition-colors {{ $loan->tanggal_kembali < now() ? 'bg-[var(--destructive)]/5' : '' }}">
-                            <td class="px-6 py-4 text-sm">{{ $loan->user->name ?? '-' }}</td>
-                            <td class="px-6 py-4 text-sm text-[var(--muted-foreground)]">{{ $loan->book->judul ?? '-' }}</td>
-                            <td class="px-6 py-4 text-sm text-[var(--muted-foreground)]">{{ $loan->tanggal_pinjam->format('d M Y') }}</td>
-                            <td class="px-6 py-4 text-sm">
-                                <span class="{{ $loan->tanggal_kembali < now() ? 'text-[var(--destructive)] font-medium' : 'text-[var(--muted-foreground)]' }}">
-                                    {{ $loan->tanggal_kembali->format('d M Y') }}
-                                </span>
-                                @if($loan->tanggal_kembali < now())
-                                    <flux:badge color="red" size="sm" class="ml-2">TERLAMBAT</flux:badge>
+                    <tr class="hover:bg-[var(--secondary)]/30 transition-colors {{ $loan->tanggal_kembali < now() ? 'bg-[var(--destructive)]/5' : '' }}">
+                        <td class="px-6 py-4 text-sm">{{ $loan->user->name ?? '-' }}</td>
+                        <td class="px-6 py-4 text-sm text-[var(--muted-foreground)]">{{ $loan->book->judul ?? '-' }}</td>
+                        <td class="px-6 py-4 text-sm text-[var(--muted-foreground)]">{{ $loan->tanggal_pinjam->format('d M Y') }}</td>
+                        <td class="px-6 py-4 text-sm">
+                            <span class="{{ $loan->tanggal_kembali < now() ? 'text-[var(--destructive)] font-medium' : 'text-[var(--muted-foreground)]' }}">
+                                {{ $loan->tanggal_kembali->format('d M Y') }}
+                            </span>
+                            @if($loan->tanggal_kembali < now())
+                                <flux:badge color="red" size="sm" class="ml-2">TERLAMBAT</flux:badge>
                                 @endif
-                            </td>
-                            <td class="px-6 py-4 text-right">
-                                <flux:button wire:click="confirmReturn({{ $loan->id }})" size="xs" variant="primary">
-                                    Kembalikan
-                                </flux:button>
-                            </td>
-                        </tr>
+                        </td>
+                        <td class="px-6 py-4 text-right">
+                            <flux:button wire:click="confirmReturn({{ $loan->id }})" size="xs" variant="primary">
+                                Kembalikan
+                            </flux:button>
+                        </td>
+                    </tr>
                     @empty
-                        <tr>
-                            <td colspan="5" class="px-6 py-8 text-center">
-                                <flux:text class="!text-[var(--muted-foreground)]">Tidak ada buku yang perlu dikembalikan.</flux:text>
-                            </td>
-                        </tr>
+                    <tr>
+                        <td colspan="5" class="px-6 py-8 text-center">
+                            <flux:text class="!text-[var(--muted-foreground)]">Tidak ada buku yang perlu dikembalikan.</flux:text>
+                        </td>
+                    </tr>
                     @endforelse
                 </tbody>
             </table>
