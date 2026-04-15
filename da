@@ -1,0 +1,23 @@
+[33mcommit dbe8d15578081b5856353404e129079be1f9f74d[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32medit-branch[m[33m)[m
+Author: dzakyalvian <228414961+dzakyalvian@users.noreply.github.com>
+Date:   Wed Apr 15 09:58:02 2026 +0700
+
+    change font Inter
+
+[33mcommit cfaf1b14e655d24542cc9a5fe0f1a6af116109e7[m
+Author: dzakyalvian <228414961+dzakyalvian@users.noreply.github.com>
+Date:   Tue Apr 14 11:19:39 2026 +0700
+
+    feat(ui): redesign views with Flux UI
+
+[33mcommit 77253807aee6655f90594f5a5748aa12f981eca9[m[33m ([m[1;31morigin/main[m[33m, [m[1;32mmain[m[33m)[m
+Author: dzakyalvian <228414961+dzakyalvian@users.noreply.github.com>
+Date:   Fri Apr 10 10:16:26 2026 +0700
+
+    first commit
+
+[33mcommit eaa37449454594b0da95170fc124499cff4b4d9e[m
+Author: dzakyalvian <228414961+dzakyalvian@users.noreply.github.com>
+Date:   Sat Apr 4 14:04:25 2026 +0700
+
+    Initial commit

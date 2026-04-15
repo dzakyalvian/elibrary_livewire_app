@@ -2,16 +2,15 @@
 
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
+use App\Livewire\LandingPage; // Import LandingPage baru
 use App\Livewire\Admin\Dashboard as AdminDashboard;
 use App\Livewire\User\Dashboard as UserDashboard;
 use App\Livewire\Books\Index as BooksIndex;
 use App\Livewire\Loans\Index as LoansIndex;
 use App\Livewire\Returns\Index as ReturnsIndex;
 
-// Route halaman utama - redirect langsung ke login
-Route::get('/', function () {
-    return redirect()->route('login');
-})->name('home');
+// Route halaman utama - Sekarang memanggil LandingPage untuk Guest
+Route::get('/', LandingPage::class)->name('home');
 
 // Dashboard - menggunakan Livewire component berdasarkan role
 Route::get('/dashboard', function () {
@@ -24,7 +23,7 @@ Route::get('/dashboard', function () {
     return app(UserDashboard::class)();
 })->middleware(['auth', 'verified'])->name('dashboard');
 
-// Route untuk halaman lainnya
+// Route untuk halaman lainnya yang membutuhkan autentikasi
 Route::middleware('auth')->group(function () {
     // Profile (dari Breeze)
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
@@ -49,6 +48,4 @@ Route::middleware('auth')->group(function () {
     })->name('users');
 });
 
-require __DIR__.'/auth.php';
-
-
+require __DIR__ . '/auth.php';
